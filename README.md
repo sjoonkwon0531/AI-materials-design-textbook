@@ -85,6 +85,8 @@ julia --project=. lab_6_1.jl
 
 Ch.7과 Ch.8의 Julia Lab은 Python Lab과 똑같은 표본을 쓰도록 학습·시험 인덱스를 파일에서 읽습니다(NumPy와 Julia의 난수열이 다르기 때문). 이 파일은 저장소의 `ch07/data/splits/`에 들어 있습니다. Julia가 읽는 데이터 표(`ch07/data/magpie_expt_gap.csv`, `67_features_clean.csv`, `xrd_peaks.csv`, `xrd_labels.csv`)도 함께 들어 있습니다. Python Lab은 같은 데이터를 Parquet과 NPZ로 읽습니다. 인덱스와 데이터 표는 모두 `ch07/data/export_splits.py`로 다시 만들 수 있습니다.
 
+Ch.8의 Julia Lab 가운데 세 개(`lab_8_6.jl`, `lab_8_10.jl`, `lab_8_16.jl`)는 Python 난수로 만든 입력을 쓸 수 있습니다. `python ch08/data/export_julia_inputs.py`를 한 번 실행하면 그 입력(반응망 100개, 시험 프레임 인덱스, 시험 지형)이 `ch08/data/`에 만들어지고, Julia Lab이 Python Lab과 같은 입력을 씁니다. 이 파일이 없으면 Julia 난수로 새로 만들며, 그때는 수치가 Python 출력과 통계적으로만 일치합니다. 저장소의 `ch08/julia/*.out`은 이 파일 없이 실행한 출력입니다.
+
 Python 모델을 부르는 Julia Lab(Ch.7의 `lab_7_22.jl`, Ch.10)은 PythonCall로 위의 Python 환경을 씁니다. conda를 따로 설치하지 않도록 다음처럼 실행합니다.
 
 ```bash

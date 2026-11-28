@@ -83,6 +83,7 @@ Julia에는 집필 당시 저장한 출력이 없습니다. 그래서 Julia는 �
 
 - **네트워크:** `ch03/julia/lab_3_2.jl`과 `lab_3_optimade.jl`은 Materials Project API와 OPTIMADE 서버에 접속합니다. 검증 환경에서는 외부 접속이 막혀 있어 실행하지 못했습니다.
 - **`ch06/julia/lab_6_8.jl`:** TSne.jl은 모든 점 쌍을 계산하는 정확한 t-SNE를 씁니다. 그래서 4,601점 전체에서는 반복 1,000회에 한 번 80분쯤 걸리고, Lab 전체로는 몇 시간이 걸렸습니다. 이를 줄이려고 t-SNE는 무작위로 뽑은 1,000점에서만 돌리도록 고쳤습니다. 반복 횟수는 1,000회 그대로이고, 같은 1,000점에 PCA와 UMAP도 돌려 나란히 비교합니다. 전체 4,601점의 표에는 PCA와 UMAP만 있습니다. 고친 뒤 Lab 전체가 약 17분에 끝났습니다.
+- **Ch.8의 입력:** `lab_8_6.jl`, `lab_8_10.jl`, `lab_8_16.jl`은 `ch08/data/export_julia_inputs.py`가 만드는 입력 파일 없이 실행했습니다. 그래서 이 세 Lab의 `*.out`은 Julia 난수로 만든 입력에서 나온 값이고, Python 출력과는 통계적으로만 비교할 수 있습니다.
 - **실행 시간이 긴 Lab:** `lab_7_21.jl`은 약 35분, `lab_8_10.jl`과 `lab_9_20.jl`은 각각 약 45분 걸렸습니다(CPU 2코어).
 
 ## 검증 중 고친 것
@@ -99,5 +100,6 @@ Julia에는 집필 당시 저장한 출력이 없습니다. 그래서 Julia는 �
 - `ch10/julia/ch10_common.jl`: 힘을 학습할 때 Lux는 ForwardDiff로 Zygote 기울기를 다시 미분합니다. 이때 NNlib의 `gather`·`scatter`에서 Dual 태그 순서 오류가 났습니다. 그래서 모으기는 인덱싱으로, 흩기는 희소 one-hot 행렬 곱으로 바꾸었습니다(`lab_10_6`–`10_8`).
 - `ch07/julia/mlip_common.jl`: 이중 `for` 내포는 내부에서 `push!`를 써서 Zygote가 미분하지 못합니다. 2차원 내포로 바꾸었습니다(`lab_7_9`).
 - `ch07/julia/lab_7_20.jl`: 모형을 만드는 코드를 미분하는 함수 밖으로 옮겼습니다.
+- `ch08/data/export_julia_inputs.py`를 추가했습니다. 원고의 Julia 절에만 있던 내보내기 코드를 파일로 옮긴 것이고, 원고의 코드와 같은 파일을 만드는 것을 확인했습니다.
 - `ch08/julia/lab_8_4.jl`: 활성화 층이 배열 전체를 받으므로 `tanh`를 원소마다 적용하도록 고쳤습니다.
 - `ch10/julia/lab_10_9.jl`: PyTorch 미세조정 루프에서 매 단계 `GC.gc(false)`를 부르도록 했습니다. Python 쪽 텐서와 계산 그래프는 Julia GC가 래퍼를 거둘 때 풀립니다. 그런데 Julia GC는 Python 쪽 메모리를 모르므로 거의 돌지 않습니다. 그래서 한 단계에 약 20 MB씩 쌓여, 메모리 8 GB인 검증 기계에서 2분 만에 메모리 부족으로 종료됐습니다.

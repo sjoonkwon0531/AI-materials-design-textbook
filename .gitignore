@@ -7,3 +7,6 @@ __pycache__/
 *.npz
 *.npy
 *.model
+# written by ch08/data/export_julia_inputs.py (optional inputs for the Julia labs)
+ch08/data/82_mcts_networks.json
+ch08/data/splits/
